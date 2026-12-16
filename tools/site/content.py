@@ -93,7 +93,7 @@ RANGES = [
          desc='Mini bus hire with a driver in Central Scotland for hen and stag parties, proms, weddings and airport groups. Plus a wheelchair accessible minibus with a rear lift.',
          gallery=seq('gallery-group-', 27),
          vehicles=[
-             dict(name='Mini bus', img='minibus-hero', price='99', form='Mini Bus 9-11 Seater', facts=['8 seats', 'Diesel', 'Manual', 'Central Scotland'],
+             dict(name='Mini bus', img='minibus-hero', price='99', form='', facts=['8 seats', 'Diesel', 'Manual', 'Central Scotland'],
                   text='Our 8-seat mini bus is the go-to for hen and stag parties, weddings and any occasion where the group needs to travel together. One pick-up, one drop-off, nobody left behind.'),
              dict(name='Wheelchair accessible minibus', img='transit-wheelchair-01', price='', form='Wheelchair Accessible Minibus', facts=['Up to 8 passengers', 'Rear loading lift', 'Diesel', 'Manual'],
                   text='Fitted with a rear-loading wheelchair lift and secure fittings, so wheelchair users and their group travel together. No transfers, no lifting, nobody left behind.'),

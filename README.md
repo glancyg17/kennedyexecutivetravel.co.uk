@@ -92,3 +92,4 @@ python3 tools/site/build.py --pages  # pages only
 - Fonts are self-hosted in `assets/fonts/` (Cormorant Garamond and Manrope, both SIL Open Font Licence).
 - Forms keep the old field names and the same two destinations (FormSubmit email and the dispatch app). They only send on kennedyexecutivetravel.co.uk or .com; any preview address shows the thank-you without sending.
 - `.assetsignore` keeps `tools/` and this README off the public site.
+- The 16-seater switch in `tools/16-seater` edits the old page markup and does not apply to the generated pages. The new content already shows only the 8-seat mini bus (the hidden state); the form dropdowns keep every size, as before. To show the larger minibuses again, add them in `content.py` and rebuild.
