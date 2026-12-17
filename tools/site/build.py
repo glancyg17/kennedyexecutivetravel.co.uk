@@ -18,7 +18,7 @@ from content import *  # noqa: F401,F403  (site facts: cars, services, reviews, 
 SRC = ROOT / 'assets' / 'images'
 OUT = ROOT / 'assets' / 'img'
 WIDTHS = (640, 1200, 1800)
-VERSION = '20261217'
+VERSION = '20261217b'
 USED = {}  # image name -> set of widths wanted
 
 e = lambda s: html.escape(str(s), quote=True)
@@ -227,43 +227,64 @@ def gallery(names, alt):
 
 
 # ── Pages ──
+def showroom():
+    """The scroll-driven showroom: one section per car. The 3D scene (assets/js/home3d.js) hangs each photo as a print;
+    without WebGL each section shows the photo itself, at its own shape."""
+    secs, prints = '', []
+    for i, slug in enumerate(SHOWROOM):
+        c = CAR.get(slug)
+        r = None if c else next(x for x in RANGES if x['slug'] == slug)
+        img = c['card'] if c else r['card']
+        w, h = dims(img)
+        prints.append({'img': '/assets/img/%s-%d.webp' % (img, max(widths_for(img, 1200))), 'w': w, 'h': h})
+        if c:
+            title = '%s <em>%s.</em>' % (e(c['make']), e(c['model']))
+            stats = '<div><b>%s</b><span>Passengers</span></div><div><b>%s</b><span>%s</span></div><div><b>£%s</b><span>From, per journey</span></div>' % (e(c['pax']), e(c['engine']), e(c['engine_l']), c['price'])
+            tag, line, name, data = c['range'], c['line'], c['name'], ' data-car="%s"' % e(c['form'])
+        else:
+            title = e(r['name']).replace(' range', ' <em>range.</em>') if 'range' in r['name'] else '%s<em>.</em>' % e(r['name'])
+            stats = '<div><b>%s</b><span>From, per journey</span></div>' % (('£' + r['price']) if r['price'] else 'On request')
+            tag, line, name, data = r['tag'], r['line'], r['name'], ''
+        secs += ('<section class="work" id="w-%s" data-shot="w%d"><div class="wrap"><div class="win%s rv">'
+                 '<div class="txt"><p class="eyebrow">%s</p><h2>%s</h2><p class="sub">%s</p><div class="specline">%s</div>'
+                 '<div class="btns"><a class="btn gold" href="/quote/" data-reserve%s>Reserve</a><a class="link" href="/%s/">Discover %s →</a></div></div>'
+                 '<div class="frame fb">%s</div></div></div></section>'
+                 % (slug, i, ' r' if i % 2 == 0 else '', e(tag), title, e(line), stats, data, slug, 'the range' if r else 'the ' + e(c['model']),
+                    pic(img, name, '(min-width: 900px) 460px, 90vw', max_w=1200)))
+    secs += ('<section class="work end" data-shot="end"><div class="wrap"><div class="win c rv"><p class="eyebrow center">The fleet</p><h2>Many vehicles. <em>One standard.</em></h2>'
+             '<p class="sub">From the Ghost and the Flying Spur to minibuses for the whole party. Journeys from £39.</p>'
+             '<div class="btns"><a class="btn gold" href="/fleet/">See every vehicle <span class="arr">→</span></a></div></div></div></section>')
+    script = ('<script>window.__PRINTS=%s</script><script src="/assets/js/home3d.js?v=%s" defer></script>'
+              % (json.dumps(prints), VERSION))
+    return secs, script
+
+
 def home():
     reel = ''.join(pic(n, a, '100vw', eager=(i == 0)) for i, (n, a) in enumerate(HERO_REEL))
-    ghost = CAR['rolls-royce']
     qs = lambda dup: ''.join('<span%s style="display:flex;align-items:baseline;gap:0"><q>%s</q><cite>%s</cite></span><span class="sep%s">✦</span>' % (' class="dup" aria-hidden="true"' if dup else '', e(q), e(w), ' dup' if dup else '') for q, w in SHORT_QUOTES)
     quotes = qs(False) + qs(True)
     occ = ''.join('<a href="/services/#%s" class="rv d%d"><div class="frame">%s</div><h3>%s</h3><p>%s</p></a>'
                   % (s['id'], i % 3, pic(s['img'], '', '(min-width: 900px) 34vw, 100vw', max_w=1200), s['title_plain'], e(s['short'])) for i, s in enumerate(SERVICES))
     revs = ''.join(review(r) for r in REVIEWS[:3])
+    show, script = showroom()
     body = '''
-<section class="hero" aria-label="Kennedy Executive Travel">
+<div class="show" id="show">
+<canvas id="stage" aria-hidden="true"></canvas>
+<script>(function(){var d=document.documentElement;try{var c=document.createElement('canvas');if(!(c.getContext('webgl2')||c.getContext('webgl')))return;}catch(x){return;}d.classList.add('gl');setTimeout(function(){if(!d.classList.contains('gl-ready'))d.classList.remove('gl');},9000);})();</script>
+<section class="hero" data-shot="hero" aria-label="Kennedy Executive Travel">
   <div class="reel" aria-hidden="true">%(reel)s</div>
   <div class="wrap">
     <p class="eyebrow">Chauffeur travel · Central Scotland</p>
     <h1><span class="ln"><span>Where every</span></span><span class="ln"><span>journey feels</span></span><span class="ln"><span><em>personal.</em></span></span></h1>
     <p class="lead">VIP transfers, airport runs, weddings, events and private tours across Glasgow, Edinburgh, Central Scotland, Fife and the Lothians.</p>
     <div class="btns"><a class="btn gold" href="/quote/" data-reserve>Reserve a journey <span class="arr">→</span></a><a class="btn" href="/fleet/">View the fleet</a></div>
-    <div class="hero-foot"><div class="stats"><div class="stat"><b>100+</b><span>Five-star reviews</span></div><div class="stat"><b>On time</b><span>Every journey</span></div><div class="stat"><b>All UK</b><span>Airports</span></div></div><a class="cue" href="#ghost"><i></i>Scroll</a></div>
+    <div class="hero-foot"><div class="stats"><div class="stat"><b>100+</b><span>Five-star reviews</span></div><div class="stat"><b>On time</b><span>Every journey</span></div><div class="stat"><b>All UK</b><span>Airports</span></div></div><a class="cue" href="#w-rolls-royce"><i></i>Scroll</a></div>
   </div>
 </section>
-
-<section class="section feature" id="ghost">
-  <div class="wrap grid2 wide-r">
-    <div class="rv"><p class="eyebrow">New to the fleet</p><h2>The Rolls-Royce <em>Ghost.</em></h2>
-      <p class="lead" style="margin-top:28px">A hand-finished cabin, a 6.6-litre V12 that delivers its power in near silence, and the kind of presence that needs no introduction.</p>
-      <div class="specline"><div><b>4</b><span>Passengers</span></div><div><b>6.6L V12</b><span>Petrol</span></div><div><b>£%(gp)s</b><span>From, per journey</span></div></div>
-      <div class="btns"><a class="btn gold" href="/quote/" data-reserve data-car="Rolls-Royce Ghost">Reserve the Ghost</a><a class="link" href="/rolls-royce/">Discover the Ghost →</a></div></div>
-    <a href="/rolls-royce/" class="frame drift unveil rv d1" aria-label="The Rolls-Royce Ghost">%(gimg)s</a>
-  </div>
-</section>
+%(show)s
+</div>
 
 <div class="marquee" aria-label="What customers say"><div class="track">%(quotes)s</div></div>
-
-<section class="section" id="fleet">
-  <div class="wrap head split"><div class="rv"><p class="eyebrow">The fleet</p><h2>Many vehicles. <em>One standard.</em></h2></div>
-    <div class="rv d1"><p class="lead">From the Ghost and the Flying Spur to minibuses for the whole party. Journeys from £39.</p><div class="btns" style="justify-content:space-between"><a class="link" href="/fleet/">See every vehicle →</a><div class="rail-nav" data-rail="rail"><button type="button" data-dir="-1" aria-label="Previous">←</button><button type="button" data-dir="1" aria-label="Next">→</button></div></div></div></div>
-  <div class="rail" id="rail">%(cars)s%(ranges)s</div>
-</section>
 
 <section class="section alt">
   <div class="wrap grid2 wide-l">
@@ -284,8 +305,8 @@ def home():
   <div class="wrap"><div class="head split"><div class="rv"><p class="eyebrow">Reviews</p><h2>100+ five-star <em>reviews.</em></h2></div><div class="rv d1"><p class="lead">From real customers, with real names and real towns.</p><a class="link" href="/reviews/">Read them all →</a></div></div>
   <div class="reviews rv">%(revs)s</div></div>
 </section>
-%(cta)s''' % dict(reel=reel, gp=ghost['price'], gimg=pic('RR-hero', 'Rolls-Royce Ghost at night by the river', '(min-width: 900px) 55vw, 100vw', vt='car-rolls-royce'),
-                  quotes=quotes, cars=''.join(car_card(c, vt=False) for c in CARS), ranges=''.join(range_card(r) for r in RANGES), about=pic('about', 'George Kennedy with the G-Wagon', '(min-width: 900px) 50vw, 100vw'),
+%(cta)s%(script)s''' % dict(reel=reel, show=show, script=script,
+                  quotes=quotes, about=pic('about', 'George Kennedy with the G-Wagon', '(min-width: 900px) 50vw, 100vw'),
                   occ=occ, revs=revs, cta=cta('Ready when <em>you are.</em>', 'Call, message, or send a quick enquiry. We get back to you personally.'))
     return page('/', 'Kennedy Executive Travel | Chauffeur travel in Glasgow, Edinburgh and Central Scotland',
                 'VIP chauffeur travel across Central Scotland: Rolls-Royce Ghost, Bentley Flying Spur, G-Wagon and Maybach for airport transfers, weddings, events and tours. 100+ five-star reviews.',
