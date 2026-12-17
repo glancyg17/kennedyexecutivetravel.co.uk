@@ -18,7 +18,7 @@ from content import *  # noqa: F401,F403  (site facts: cars, services, reviews, 
 SRC = ROOT / 'assets' / 'images'
 OUT = ROOT / 'assets' / 'img'
 WIDTHS = (640, 1200, 1800)
-VERSION = '20261217b'
+VERSION = '20261217c'
 USED = {}  # image name -> set of widths wanted
 
 e = lambda s: html.escape(str(s), quote=True)
@@ -236,7 +236,7 @@ def showroom():
         r = None if c else next(x for x in RANGES if x['slug'] == slug)
         img = c['card'] if c else r['card']
         w, h = dims(img)
-        prints.append({'img': '/assets/img/%s-%d.webp' % (img, max(widths_for(img, 1200))), 'w': w, 'h': h})
+        prints.append({'img': '/assets/img/%s-%d.webp' % (img, max(widths_for(img, 1800))), 'w': w, 'h': h})
         if c:
             title = '%s <em>%s.</em>' % (e(c['make']), e(c['model']))
             stats = '<div><b>%s</b><span>Passengers</span></div><div><b>%s</b><span>%s</span></div><div><b>£%s</b><span>From, per journey</span></div>' % (e(c['pax']), e(c['engine']), e(c['engine_l']), c['price'])
@@ -251,9 +251,6 @@ def showroom():
                  '<div class="frame fb">%s</div></div></div></section>'
                  % (slug, i, ' r' if i % 2 == 0 else '', e(tag), title, e(line), stats, data, slug, 'the range' if r else 'the ' + e(c['model']),
                     pic(img, name, '(min-width: 900px) 460px, 90vw', max_w=1200)))
-    secs += ('<section class="work end" data-shot="end"><div class="wrap"><div class="win c rv"><p class="eyebrow center">The fleet</p><h2>Many vehicles. <em>One standard.</em></h2>'
-             '<p class="sub">From the Ghost and the Flying Spur to minibuses for the whole party. Journeys from £39.</p>'
-             '<div class="btns"><a class="btn gold" href="/fleet/">See every vehicle <span class="arr">→</span></a></div></div></div></section>')
     script = ('<script>window.__PRINTS=%s</script><script src="/assets/js/home3d.js?v=%s" defer></script>'
               % (json.dumps(prints), VERSION))
     return secs, script
@@ -284,6 +281,11 @@ def home():
 %(show)s
 </div>
 
+<section class="section tight" id="fleet"><div class="wrap">
+  <div class="range-head rv"><div><p class="eyebrow">Also in the fleet</p><h2>Executive and <em>group travel.</em></h2></div><a class="link" href="/fleet/">See every vehicle →</a></div>
+  <div class="cars">%(ranges)s</div>
+</div></section>
+
 <div class="marquee" aria-label="What customers say"><div class="track">%(quotes)s</div></div>
 
 <section class="section alt">
@@ -305,7 +307,7 @@ def home():
   <div class="wrap"><div class="head split"><div class="rv"><p class="eyebrow">Reviews</p><h2>100+ five-star <em>reviews.</em></h2></div><div class="rv d1"><p class="lead">From real customers, with real names and real towns.</p><a class="link" href="/reviews/">Read them all →</a></div></div>
   <div class="reviews rv">%(revs)s</div></div>
 </section>
-%(cta)s%(script)s''' % dict(reel=reel, show=show, script=script,
+%(cta)s%(script)s''' % dict(reel=reel, show=show, script=script, ranges=''.join(range_card(r) for r in RANGES),
                   quotes=quotes, about=pic('about', 'George Kennedy with the G-Wagon', '(min-width: 900px) 50vw, 100vw'),
                   occ=occ, revs=revs, cta=cta('Ready when <em>you are.</em>', 'Call, message, or send a quick enquiry. We get back to you personally.'))
     return page('/', 'Kennedy Executive Travel | Chauffeur travel in Glasgow, Edinburgh and Central Scotland',

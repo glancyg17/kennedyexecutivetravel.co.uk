@@ -202,5 +202,5 @@ PRIVACY_HTML = '''
 <p>We may update this policy from time to time. Any changes will be posted on this page with a new revision date.</p>
 '''
 
-# Homepage showroom: the order the cars hang in the 3D hall (car slugs first, then ranges).
-SHOWROOM = ['rolls-royce', 'bentley-flying-spur', 'mercedes-g63', 'mercedes-maybach', 'audi-sq7', 'executive', 'group']
+# Homepage showroom: the VIP cars, in the order they hang in the 3D hall. The executive range and minibuses follow in a normal section.
+SHOWROOM = ['rolls-royce', 'bentley-flying-spur', 'mercedes-g63', 'mercedes-maybach', 'audi-sq7']
