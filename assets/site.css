@@ -438,3 +438,9 @@ p { margin: 0 0 1.1em; }
   .marquee .track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; gap: 20px 50px; padding: 0 var(--pad); } .marquee .dup { display: none !important; }
   @view-transition { navigation: none; }
 }
+
+/* ── Booking form: the TRIPS form in a frame (its own height comes from the form itself) ── */
+.booking { margin-top: 26px; }
+.panel > .booking:first-child { margin-top: 0; }
+.book-frame { display: block; width: 100%; min-height: 900px; border: 0; background: transparent; color-scheme: dark; }
+.book-frame[style*="height"] { min-height: 0; }
