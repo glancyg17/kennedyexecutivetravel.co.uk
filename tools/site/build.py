@@ -18,7 +18,7 @@ from content import *  # noqa: F401,F403  (site facts: cars, services, reviews, 
 SRC = ROOT / 'assets' / 'images'
 OUT = ROOT / 'assets' / 'img'
 WIDTHS = (640, 1200, 1800)
-VERSION = '20261217d'
+VERSION = '20261217e'
 USED = {}  # image name -> set of widths wanted
 
 e = lambda s: html.escape(str(s), quote=True)
@@ -208,15 +208,15 @@ def cta(title, lead, img='corporate', car=None, occasion=None):
 
 
 def car_card(c, sizes='(min-width: 900px) 520px, 82vw', vt=True):
-    return ('<a class="car" href="/%s/">%s<div class="frame">%s</div><div class="meta"><div><span class="tag">%s</span><h3>%s</h3><span class="sub">%s</span></div>'
+    return ('<a class="car" href="/%s/">%s<div class="frame">%s</div><div class="meta"><div>%s<h3>%s</h3><span class="sub">%s</span></div>'
             '<div class="price"><small>From</small>£%s</div></div></a>'
             % (c['slug'], '<span class="new">New</span>' if c.get('new') else '', pic(c['card'], c['name'], sizes, vt='car-' + c['slug'] if vt else None),
-               e(c['range']), e(c['name']), e(c['line']), c['price']))
+               '', e(c['name']), e(c['line']), c['price']))
 
 
 def range_card(r):
-    return ('<a class="car" href="/%s/"><div class="frame">%s</div><div class="meta"><div><span class="tag">%s</span><h3>%s</h3><span class="sub">%s</span></div>'
-            '<div class="price"><small>%s</small>%s</div></div></a>' % (r['slug'], pic(r['card'], r['name'], '(min-width: 900px) 520px, 82vw'), e(r['tag']), e(r['name']), e(r['line']),
+    return ('<a class="car" href="/%s/"><div class="frame">%s</div><div class="meta"><div>%s<h3>%s</h3><span class="sub">%s</span></div>'
+            '<div class="price"><small>%s</small>%s</div></div></a>' % (r['slug'], pic(r['card'], r['name'], '(min-width: 900px) 520px, 82vw'), '' if r['tag'].lower() == r['name'].lower() else '<span class="tag">%s</span>' % e(r['tag']), e(r['name']), e(r['line']),
                                                                        'From' if r['price'] else '', ('£' + r['price']) if r['price'] else 'On request'))
 
 
@@ -246,10 +246,10 @@ def showroom():
             stats = '<div><b>%s</b><span>From, per journey</span></div>' % (('£' + r['price']) if r['price'] else 'On request')
             tag, line, name, data = r['tag'], r['line'], r['name'], ''
         secs += ('<section class="work" id="w-%s" data-shot="w%d"><div class="wrap"><div class="win%s rv">'
-                 '<div class="txt"><p class="eyebrow">%s</p><h2>%s</h2><p class="sub">%s</p><div class="specline">%s</div>'
+                 '<div class="txt"><p class="eyebrow">%s</p><h2>%s</h2>%s<div class="specline">%s</div>'
                  '<div class="btns"><a class="btn gold" href="/quote/" data-reserve%s>Reserve</a><a class="link" href="/%s/">Discover %s →</a></div></div>'
                  '<div class="frame fb">%s</div></div></div></section>'
-                 % (slug, i, ' r' if i % 2 == 0 else '', e(tag), title, e(line), stats, data, slug, 'the range' if r else 'the ' + e(c['model']),
+                 % (slug, i, ' r' if i % 2 == 0 else '', e(tag), title, '' if c else '<p class="sub">%s</p>' % e(line), stats, data, slug, 'the range' if r else 'the ' + e(c['model']),
                     pic(img, name, '(min-width: 900px) 460px, 90vw', max_w=1200)))
     script = ('<script>window.__PRINTS=%s</script><script src="/assets/js/home3d.js?v=%s" defer></script>'
               % (json.dumps(prints), VERSION))
@@ -340,7 +340,7 @@ def fleet():
 
 def car_page(c):
     others = [x for x in CARS if x['slug'] != c['slug']]
-    specs = ''.join('<tr><th scope="row">%s</th><td>%s</td></tr>' % (e(k), e(v)) for k, v in c['specs'])
+    specs = ''.join('<tr><th scope="row">%s</th><td>%s</td></tr>' % (e(k), e(v)) for k, v in c['specs'] if k not in ('Make and model', 'Passengers', 'Price'))
     best_ = ''.join('<li>%s</li>' % e(b) for b in c['best'])
     body = '''
 <section class="phero vhero"><div class="still">%(hero)s</div><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/fleet/">Fleet</a><span>/</span><span>%(name)s</span></nav>
