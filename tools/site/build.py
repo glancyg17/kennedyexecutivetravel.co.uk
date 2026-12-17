@@ -18,7 +18,7 @@ from content import *  # noqa: F401,F403  (site facts: cars, services, reviews, 
 SRC = ROOT / 'assets' / 'images'
 OUT = ROOT / 'assets' / 'img'
 WIDTHS = (640, 1200, 1800)
-VERSION = '20261216'
+VERSION = '20261217'
 USED = {}  # image name -> set of widths wanted
 
 e = lambda s: html.escape(str(s), quote=True)
@@ -222,7 +222,7 @@ def range_card(r):
 
 def gallery(names, alt):
     return ('<div class="gal" id="gal">%s</div>' % ''.join(
-        '<button type="button" data-lb="%s" aria-label="Open photo %d">%s</button>' % (best(n), i + 1, '<div class="frame">%s</div>' % pic(n, '%s, photo %d' % (alt, i + 1), '(min-width: 900px) 620px, 78vw', max_w=1200))
+        '<button type="button" data-lb="%s" aria-label="Open photo %d" style="aspect-ratio:%d/%d">%s</button>' % (best(n), i + 1, dims(n)[0], dims(n)[1], '<div class="frame">%s</div>' % pic(n, '%s, photo %d' % (alt, i + 1), '(min-width: 900px) 660px, 86vw', max_w=1200))
         for i, n in enumerate(names)))
 
 
@@ -267,7 +267,7 @@ def home():
 
 <section class="section alt">
   <div class="wrap grid2 wide-l">
-    <div class="frame drift rv" style="aspect-ratio:4/5">%(about)s</div>
+    <div class="frame drift rv">%(about)s</div>
     <div class="rv d1"><p class="eyebrow">About us</p><h2>Built on <em>personal pride.</em></h2>
       <p class="lead" style="margin-top:28px">Every journey is an occasion. A quiet airport run at 5am or a full VIP night out with champagne on arrival: the same care, the same attention to detail, every time.</p>
       <p class="mute">We cover Glasgow, Edinburgh, Fife, the Lothians and everywhere between. Long-distance runs on request.</p>
