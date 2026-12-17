@@ -389,10 +389,14 @@ p { margin: 0 0 1.1em; }
    html.gl: WebGL is available, so the 3D layout is used. html.gl-ready: the scene is drawing.
    Without either, the sections show their photos as plain images. */
 .show { position: relative; }
-#stage { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; opacity: 0; transition: opacity 1.2s var(--ease); pointer-events: none; }
-.gl-ready #stage { opacity: 1; }
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; opacity: 0; pointer-events: none; }
+.gl-ready #stage { opacity: var(--fade, 1); }
+/* the hero stays a complete photo hero; the hall fades in below it and fades out into the page */
+.gl .hero { background: var(--ink); }
+.gl .hero + .work { background: linear-gradient(180deg, var(--ink), rgba(10, 9, 8, 0) 45svh); }
+.gl .show > .work:last-child { background: linear-gradient(180deg, rgba(10, 9, 8, 0) calc(100% - 45svh), var(--ink)); }
+.gl .show + section { background: var(--ink); }
 .gl-off #stage { visibility: hidden; }
-.gl-ready .hero .reel { opacity: 0; transition: opacity 1.2s var(--ease); }
 .work { padding: clamp(40px, 6vw, 80px) 0; }
 .work .win { width: min(500px, 100%); }
 .work .win.r { margin-left: auto; }
@@ -419,11 +423,6 @@ p { margin: 0 0 1.1em; }
 .gl .work.end .win { background: none; border: 0; box-shadow: none; }
 .gl .work.end .win::after { display: none; }
 @media (max-width: 760px) {
-  .gl .hero { display: flex; min-height: 100svh; }
-  .gl .hero::before { display: block; }
-  .gl .hero .reel { position: absolute; inset: 0; aspect-ratio: auto; z-index: -2; }
-  .gl .hero .reel::after { display: none; }
-  .gl .hero .wrap { margin-top: 0; padding-top: 130px; }
   .gl .work { align-items: flex-end; padding: 0 0 6svh; }
   .gl .work .specline { margin: 18px 0 22px; }
   .gl .work .specline > div { padding: 12px 16px 12px 0; margin-right: 16px; }
@@ -435,7 +434,6 @@ p { margin: 0 0 1.1em; }
   .hero .reel img { animation: none !important; opacity: 0; } .hero .reel picture:first-child img { opacity: 1; }
   .rv { opacity: 1; transform: none; }
   .frame.drift img, .unveil { animation: none !important; clip-path: none; }
-  #stage, .gl-ready .hero .reel { transition: none; }
   .marquee q { white-space: normal; }
   .marquee .track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; gap: 20px 50px; padding: 0 var(--pad); } .marquee .dup { display: none !important; }
   @view-transition { navigation: none; }

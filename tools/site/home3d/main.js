@@ -192,6 +192,12 @@ new ResizeObserver(measure).observe(document.body);
 // only draw while the showroom is on screen
 let onScreen = true;
 new IntersectionObserver(es => { onScreen = es[0].isIntersecting; root.classList.toggle('gl-off', !onScreen); }).observe(show);
+// fade the hall out as its last car scrolls away, so the page below takes over gently
+function fade() {
+  const b = show.getBoundingClientRect().bottom, v = Math.min(1, Math.max(0, (b - innerHeight * 0.1) / (innerHeight * 0.7)));
+  root.style.setProperty('--fade', v.toFixed(3));
+}
+addEventListener('scroll', fade, { passive: true }); addEventListener('resize', fade); fade();
 
 const clock = new THREE.Clock();
 let last = 0, running = true, visible = true, lastScroll = 0, slow = 0;

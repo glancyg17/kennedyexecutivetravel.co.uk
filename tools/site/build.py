@@ -18,7 +18,7 @@ from content import *  # noqa: F401,F403  (site facts: cars, services, reviews, 
 SRC = ROOT / 'assets' / 'images'
 OUT = ROOT / 'assets' / 'img'
 WIDTHS = (640, 1200, 1800)
-VERSION = '20261217c'
+VERSION = '20261217d'
 USED = {}  # image name -> set of widths wanted
 
 e = lambda s: html.escape(str(s), quote=True)
@@ -326,7 +326,7 @@ def fleet():
 <section class="phero short"><div class="still">%s</div><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Fleet</span></nav>
 <p class="eyebrow">The fleet</p><h1>Many vehicles.<br><em>One standard.</em></h1><p class="lead">Every vehicle is kept to the same standard and driven with the same care. Browse by range, or go straight to what you need.</p></div></section>
 <section class="section tight"><div class="wrap">
-  <div class="range-head rv"><div><p class="eyebrow">VIP range</p><h2>For journeys that <em>make an impression.</em></h2></div><div class="price"><small>From</small>£149</div></div>
+  <div class="range-head rv"><div><p class="eyebrow">VIP range</p><h2>For journeys that <em>make an impression.</em></h2></div></div>
   <div class="cars">%s</div>
 </div></section>
 <section class="section tight alt"><div class="wrap">
