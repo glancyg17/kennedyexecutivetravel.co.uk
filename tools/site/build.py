@@ -232,8 +232,8 @@ def home():
     ghost = CAR['rolls-royce']
     qs = lambda dup: ''.join('<span%s style="display:flex;align-items:baseline;gap:0"><q>%s</q><cite>%s</cite></span><span class="sep%s">✦</span>' % (' class="dup" aria-hidden="true"' if dup else '', e(q), e(w), ' dup' if dup else '') for q, w in SHORT_QUOTES)
     quotes = qs(False) + qs(True)
-    occ = ''.join('<a href="/services/#%s" class="rv d%d"><div class="frame">%s</div><span class="ico">%s</span><h3>%s</h3><p>%s</p></a>'
-                  % (s['id'], i % 3, pic(s['img'], '', '(min-width: 900px) 34vw, 100vw', max_w=1200), '%02d' % (i + 1), s['title_plain'], e(s['short'])) for i, s in enumerate(SERVICES))
+    occ = ''.join('<a href="/services/#%s" class="rv d%d"><div class="frame">%s</div><h3>%s</h3><p>%s</p></a>'
+                  % (s['id'], i % 3, pic(s['img'], '', '(min-width: 900px) 34vw, 100vw', max_w=1200), s['title_plain'], e(s['short'])) for i, s in enumerate(SERVICES))
     revs = ''.join(review(r) for r in REVIEWS[:3])
     body = '''
 <section class="hero" aria-label="Kennedy Executive Travel">
@@ -373,9 +373,9 @@ def services():
     for i, s in enumerate(SERVICES):
         chips = ''.join('<li>%s</li>' % e(c) for c in s['chips'])
         link = ('<a class="link" href="%s">%s →</a>' % s['link']) if s.get('link') else ''
-        blocks += ('<article class="svc" id="%s"><div class="frame drift rv">%s</div><div class="rv d1"><span class="num">%02d</span><h2 style="font-size:clamp(2.4rem,4.6vw,4.2rem)">%s</h2><p class="lead" style="margin-top:24px">%s</p><ul class="facts">%s</ul>'
+        blocks += ('<article class="svc" id="%s"><div class="frame drift rv">%s</div><div class="rv d1"><h2 style="font-size:clamp(2.4rem,4.6vw,4.2rem)">%s</h2><p class="lead" style="margin-top:24px">%s</p><ul class="facts">%s</ul>'
                    '<div class="btns" style="gap:28px"><a class="btn gold" href="/quote/" data-reserve data-occasion="%s">Enquire</a>%s</div></div></article>'
-                   % (s['id'], pic(s['img'], s['title_plain'], '(min-width: 900px) 50vw, 100vw'), i + 1, s['title'], e(s['text']), chips, e(s['occasion']), link))
+                   % (s['id'], pic(s['img'], s['title_plain'], '(min-width: 900px) 50vw, 100vw'), s['title'], e(s['text']), chips, e(s['occasion']), link))
     santa = ('<article class="svc" id="santa"><div class="frame drift rv">%s</div><div class="rv d1"><span class="num">December</span><h2 style="font-size:clamp(2.4rem,4.6vw,4.2rem)">VIP meet and greet <em>with Santa.</em></h2>'
              '<p class="lead" style="margin-top:24px">The doorbell rings and the Elves are at the door. The children walk out to a Rudolph-themed vehicle where Santa\'s Grotto is waiting: story time, the wish list, photos, gifts and the Grinch chase.</p>'
              '<ul class="facts"><li>From £49 per household</li><li>All PVG checked</li><li>Central Scotland</li><li>Up to 5 children</li></ul><a class="link" href="/santa/">Find out more and book →</a></div></article>'
