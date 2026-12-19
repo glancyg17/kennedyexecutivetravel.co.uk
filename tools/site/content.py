@@ -191,7 +191,7 @@ PRIVACY_HTML = '''
 <ul><li>Respond to your enquiry and confirm bookings</li><li>Plan and deliver the journey you've asked for</li><li>Contact you about your booking, including changes or updates</li></ul>
 <p>We do not sell, rent, or share your information with third parties for marketing purposes.</p>
 <h2>How we store your information</h2>
-<p>Enquiries sent through this website go directly to our email address through a secure third-party form service (FormSubmit.co). We keep enquiry and booking information only as long as needed to fulfil your booking and for our own records.</p>
+{{STORE}}
 <h2>Cookies and analytics</h2>
 <p>This website does not use tracking cookies. We may use privacy-friendly analytics (such as Umami) to understand general visitor numbers. This does not collect any personally identifiable information.</p>
 <h2>Your rights</h2>
@@ -204,3 +204,14 @@ PRIVACY_HTML = '''
 
 # Homepage showroom: the VIP cars, in the order they hang in the 3D hall. The executive range and minibuses follow in a normal section.
 SHOWROOM = ['rolls-royce', 'bentley-flying-spur', 'mercedes-g63', 'mercedes-maybach', 'audi-sq7']
+
+# Where website bookings go. One switch, then run build.py:
+#   'classic': the site's own form. Each request is emailed to Kennedy (FormSubmit) AND added to the Kennedy dispatch app,
+#              exactly as on the old site, so nothing changes for him.
+#   'trips':   the TRIPS booking form, framed on the page. Requests land only in his TRIPS account.
+BOOKING = 'classic'
+TRIPS_FORM = 'https://trips.getpresented.co.uk/b/kennedy-executive-travel'
+PRIVACY_STORE = {
+    'classic': '<p>Enquiries sent through this website go directly to our email address through a secure third-party form service (FormSubmit.co), and into the booking apps we use to arrange journeys, including TRIPS by getPresented. We keep enquiry and booking information only as long as needed to fulfil your booking and for our own records.</p>',
+    'trips': '<p>Booking requests sent through this website go into our booking app, TRIPS by getPresented., so we can reply and arrange your journey. When you type an address into the form, the text you type may be sent to Google to suggest matching addresses. We keep enquiry and booking information only as long as needed to fulfil your booking and for our own records.</p>',
+}
