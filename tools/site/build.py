@@ -18,7 +18,7 @@ from content import *  # noqa: F401,F403  (site facts: cars, services, reviews, 
 SRC = ROOT / 'assets' / 'images'
 OUT = ROOT / 'assets' / 'img'
 WIDTHS = (640, 1200, 1800)
-VERSION = '20261217e'
+VERSION = '20261219'
 USED = {}  # image name -> set of widths wanted
 
 e = lambda s: html.escape(str(s), quote=True)
@@ -102,6 +102,9 @@ def opts(items, sel=''):
 
 
 def form(channel, subject, button='Send enquiry'):
+    if BOOKING == 'trips':  # the TRIPS form, framed in place by site.js
+        return ('<div class="booking" data-booking><p class="mute">Our booking form opens here. If it doesn\'t, <a href="%s">open the booking form</a>, '
+                'call <a href="tel:%s">%s</a> or <a href="%s">message us on WhatsApp</a>.</p></div>' % (TRIPS_FORM, PHONE_TEL, PHONE, WA))
     """The enquiry form. Field names are unchanged from the old site, so the dispatch app and the email read it as before."""
     pax = [('', 'Select')] + [(x, x) for x in ['1', '2', '3', '4', '5', '6', '7', '8', '9–11', '12–14', '15–16']]
     return '''
@@ -491,7 +494,7 @@ def quote():
 
 
 def privacy():
-    body = '<section class="plain-top section tight"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Privacy</span></nav><p class="eyebrow">Legal</p><h1 style="font-size:clamp(3rem,6vw,5.6rem)">Privacy <em>policy.</em></h1><div class="prose" style="margin-top:40px">%s</div></div></section>' % PRIVACY_HTML
+    body = '<section class="plain-top section tight"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Privacy</span></nav><p class="eyebrow">Legal</p><h1 style="font-size:clamp(3rem,6vw,5.6rem)">Privacy <em>policy.</em></h1><div class="prose" style="margin-top:40px">%s</div></div></section>' % PRIVACY_HTML.replace('{{STORE}}', PRIVACY_STORE[BOOKING])
     return page('/privacy/', 'Privacy Policy | Kennedy Executive Travel', 'How Kennedy Executive Travel collects, uses and protects your information.', body, solid=True)
 
 
