@@ -18,7 +18,7 @@ from content import *  # noqa: F401,F403  (site facts: cars, services, reviews, 
 SRC = ROOT / 'assets' / 'images'
 OUT = ROOT / 'assets' / 'img'
 WIDTHS = (640, 1200, 1800)
-VERSION = '20261219'
+VERSION = '20261219b'
 USED = {}  # image name -> set of widths wanted
 
 e = lambda s: html.escape(str(s), quote=True)
@@ -118,7 +118,7 @@ def form(channel, subject, button='Send enquiry'):
   <div class="field"><label for="f-type">Journey type</label><select id="f-type" name="journey_type">%(types)s</select></div>
   <div data-part="core" class="form" style="margin:0">
     <div class="row"><div class="field"><label for="f-veh">Vehicle preference</label><select id="f-veh" name="vehicle">%(vehicles)s</select></div>
-    <div class="field"><label for="f-pax">Passengers</label><select id="f-pax" name="passengers">%(pax)s</select></div></div>
+    <div class="field"><label for="f-pax">Passengers</label><select id="f-pax" name="passengers" required>%(pax)s</select></div></div>
     <div class="row"><div class="field"><label for="f-date">Date</label><input id="f-date" type="date" name="date" required></div>
     <div class="field"><label for="f-time">Time</label><input id="f-time" type="time" name="time" required></div></div>
     <div class="checks">

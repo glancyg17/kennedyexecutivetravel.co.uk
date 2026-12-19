@@ -212,6 +212,6 @@ SHOWROOM = ['rolls-royce', 'bentley-flying-spur', 'mercedes-g63', 'mercedes-mayb
 BOOKING = 'classic'
 TRIPS_FORM = 'https://trips.getpresented.co.uk/b/kennedy-executive-travel'
 PRIVACY_STORE = {
-    'classic': '<p>Enquiries sent through this website go directly to our email address through a secure third-party form service (FormSubmit.co). We keep enquiry and booking information only as long as needed to fulfil your booking and for our own records.</p>',
+    'classic': '<p>Enquiries sent through this website go directly to our email address through a secure third-party form service (FormSubmit.co), and into the booking apps we use to arrange journeys, including TRIPS by getPresented. We keep enquiry and booking information only as long as needed to fulfil your booking and for our own records.</p>',
     'trips': '<p>Booking requests sent through this website go into our booking app, TRIPS by getPresented., so we can reply and arrange your journey. When you type an address into the form, the text you type may be sent to Google to suggest matching addresses. We keep enquiry and booking information only as long as needed to fulfil your booking and for our own records.</p>',
 }

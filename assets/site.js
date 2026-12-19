@@ -179,6 +179,35 @@
     };
     return fetch(SUPA_URL + '/rest/v1/jobs', { method: 'POST', keepalive: true, headers: { apikey: SUPA_KEY, Authorization: 'Bearer ' + SUPA_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(body) }).then(function (x) { return x.ok; }, function () { return false; });
   }
+  /* Copy to TRIPS while George moves over from the dispatch app: the same request goes to his TRIPS account as an enquiry.
+     Best effort and never waited on: email and the dispatch app stay the main record. TRIPS checks it like its own form, so a
+     request it can't take (for example no passenger count, or a Santa visit with no address) is simply not copied. */
+  var TRIPS_POST = 'https://trips.getpresented.co.uk/v1/enquiry/kennedy-executive-travel';
+  var TRIPS_VEH = { 'Standard Taxi': 'Standard taxi, 1 to 4', 'People Carrier 5-8': 'People carrier, 5 to 8', 'People Carrier XXL': 'People carrier XXL, 5 to 8', 'Mini Bus 9-11 Seater': 'Mini bus, 9 to 11', 'Mini Bus 12-14 Seater': 'Mini bus, 12 to 14', 'Mini Bus 15-16 Seater': 'Mini bus, 15 to 16', 'Wheelchair Accessible Minibus': 'Wheelchair accessible minibus' };
+  function toTrips(form) {
+    try {
+      var fd = new FormData(form), g = function (k) { return String(fd.get(k) || '').trim(); }, all = function (k) { return fd.getAll(k).map(function (v) { return String(v).trim(); }).filter(Boolean); };
+      var type = g('journey_type'), santa = type === 'Santa Visit', r = g('return_journey'), pax = g('passengers'), notes = [];
+      if (/\D/.test(pax)) notes.push('Passengers: ' + pax);
+      if (fd.get('car_seat') === 'yes') notes.push('Child car seat required');
+      if (g('return_airport')) notes.push('Return airport: ' + g('return_airport'));
+      if (g('message')) notes.push(g('message'));
+      var pu = all('pickup_extra[]'), dx = all('dropoff_extra[]'), grinch = { yes: 'Yes please', no: 'No thank you' }[g('grinch')] || '';
+      var body = {
+        name: g('name'), phone: g('phone'), email: g('email'), whatsapp: g('whatsapp'), waSame: g('whatsapp') ? '' : '1',
+        tripType: santa ? 'Santa VIP Visit' : type, vehicle: TRIPS_VEH[g('vehicle')] || g('vehicle'),
+        pickup: g('pickup'), dropoff: g('dropoff'), date: g('date'), time: g('time'), pax: String(parseInt(pax, 10) || ''),
+        flight: g('outbound_flight'), returnFlight: g('return_flight'),
+        pu2: pu[0] || '', pu3: pu[1] || '', pu4: pu[2] || '', do2: dx[0] || '', do3: dx[1] || '', do4: dx[2] || '',
+        returnWanted: r === 'yes_same' || r === 'yes_alt' ? '1' : '', returnDate: g('return_date'), returnTime: g('return_time'),
+        returnMode: r === 'yes_alt' ? 'different' : 'same', returnPickup: r === 'yes_alt' ? g('dropoff') : '', returnDropoff: r === 'yes_alt' ? g('return_pickup') : '',
+        wheelchair: fd.get('wheelchair_access') === 'yes' ? '1' : '', ask_trailer: fd.get('trailer') === 'yes' ? '1' : '',
+        q_venue: g('wedding_venue'), q_cars: g('wedding_vehicles'), q_kids: g('num_children'), q_ages: g('children_ages'), q_grinch: santa ? grinch : '',
+        notes: notes.join('\n').slice(0, 1000)
+      };
+      fetch(TRIPS_POST, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).catch(function () {});
+    } catch (e) {}
+  }
   function toEmail(form) {
     var o = {}; new FormData(form).forEach(function (v, k) { if (o.hasOwnProperty(k)) { if (!Array.isArray(o[k])) o[k] = [o[k]]; o[k].push(v); } else o[k] = v; });
     fetch('https://formsubmit.co/ajax/kennedyexecutivetravel@gmail.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(o) }).catch(function () {});
@@ -206,7 +235,7 @@
         busy = false; btn.disabled = false; btn.textContent = btn.getAttribute('data-label') || 'Send enquiry';
       }
       if (!LIVE) return setTimeout(function () { done(true); }, 500);
-      toEmail(form); toDispatch(form).then(done);
+      toEmail(form); toTrips(form); toDispatch(form).then(done);
     });
   });
   d.querySelectorAll('[data-again]').forEach(function (b) { b.addEventListener('click', function () { var t = b.closest('.thanks'); t.style.display = 'none'; var f = t.parentNode.querySelector('form.form'); if (f) f.hidden = false; }); });
