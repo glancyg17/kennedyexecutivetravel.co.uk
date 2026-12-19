@@ -18,7 +18,7 @@ from content import *  # noqa: F401,F403  (site facts: cars, services, reviews, 
 SRC = ROOT / 'assets' / 'images'
 OUT = ROOT / 'assets' / 'img'
 WIDTHS = (640, 1200, 1800)
-VERSION = '20261219b'
+VERSION = '20261219c'
 USED = {}  # image name -> set of widths wanted
 
 e = lambda s: html.escape(str(s), quote=True)
@@ -242,14 +242,14 @@ def showroom():
         prints.append({'img': '/assets/img/%s-%d.webp' % (img, max(widths_for(img, 1800))), 'w': w, 'h': h})
         if c:
             title = '%s <em>%s.</em>' % (e(c['make']), e(c['model']))
-            stats = '<div><b>%s</b><span>Passengers</span></div><div><b>%s</b><span>%s</span></div><div><b>£%s</b><span>From, per journey</span></div>' % (e(c['pax']), e(c['engine']), e(c['engine_l']), c['price'])
+            stats = '<p class="sub">%s</p><p class="wprice">From <b>£%s</b> per journey</p>' % (e(c['p1']), c['price'])
             tag, line, name, data = c['range'], c['line'], c['name'], ' data-car="%s"' % e(c['form'])
         else:
             title = e(r['name']).replace(' range', ' <em>range.</em>') if 'range' in r['name'] else '%s<em>.</em>' % e(r['name'])
-            stats = '<div><b>%s</b><span>From, per journey</span></div>' % (('£' + r['price']) if r['price'] else 'On request')
+            stats = '<p class="wprice">%s</p>' % (('From <b>£%s</b> per journey' % r['price']) if r['price'] else 'Price on request')
             tag, line, name, data = r['tag'], r['line'], r['name'], ''
         secs += ('<section class="work" id="w-%s" data-shot="w%d"><div class="wrap"><div class="win%s rv">'
-                 '<div class="txt"><p class="eyebrow">%s</p><h2>%s</h2>%s<div class="specline">%s</div>'
+                 '<div class="txt"><p class="eyebrow">%s</p><h2>%s</h2>%s%s'
                  '<div class="btns"><a class="btn gold" href="/quote/" data-reserve%s>Reserve</a><a class="link" href="/%s/">Discover %s →</a></div></div>'
                  '<div class="frame fb">%s</div></div></div></section>'
                  % (slug, i, ' r' if i % 2 == 0 else '', e(tag), title, '' if c else '<p class="sub">%s</p>' % e(line), stats, data, slug, 'the range' if r else 'the ' + e(c['model']),
