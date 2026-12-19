@@ -1,338 +1,79 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-GB" class="no-js">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Airport Transfer Prices 2026 | Kennedy Executive Travel</title>
-<meta name="description" content="Airport transfer prices for Glasgow, Edinburgh, Prestwick, Manchester & Liverpool airports. Standard and VIP Executive options across Central Scotland.">
+<meta name="description" content="Fixed airport transfer prices from Central Scotland to Glasgow, Edinburgh, Prestwick, Manchester and Liverpool airports. Standard from £49, VIP executive from £149.">
 <link rel="canonical" href="https://kennedyexecutivetravel.co.uk/airport-prices/">
-<link rel="icon" type="image/png" href="/assets/icons/favicon.png">
-<meta property="og:image" content="https://kennedyexecutivetravel.co.uk/assets/images/og-image.jpg">
+<meta name="theme-color" content="#0a0908">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Kennedy Executive Travel"><meta property="og:title" content="Airport Transfer Prices 2026 | Kennedy Executive Travel"><meta property="og:description" content="Fixed airport transfer prices from Central Scotland to Glasgow, Edinburgh, Prestwick, Manchester and Liverpool airports. Standard from £49, VIP executive from £149."><meta property="og:url" content="https://kennedyexecutivetravel.co.uk/airport-prices/"><meta property="og:image" content="https://kennedyexecutivetravel.co.uk/assets/images/airport.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://kennedyexecutivetravel.co.uk/assets/images/og-image.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --black:#0c0b0b;
-  --black2:#131111;
-  --red:#9e1c1c;
-  --red-lt:#c42222;
-  --gold:#c8a45a;
-  --gold-lt:#dfc07a;
-  --cream:#f0ebe0;
-  --mid:#7a6f6f;
-  --border-red:rgba(158,28,28,0.25);
-}
-html{scroll-behavior:smooth}
-body{background:var(--black);color:var(--cream);font-family:'Jost',sans-serif;font-weight:300;overflow-x:hidden}
-
-/* NAV */
-nav.main-nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 3rem;height:64px;background:rgba(12,11,11,0.97);border-bottom:1px solid var(--border-red)}
-.nav-logo-link{display:flex;align-items:center;height:100%}
-.nav-logo-img{height:40px;width:auto;display:block}
-.nav-links{display:flex;gap:2.5rem;list-style:none}
-.nav-links a{font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--mid);text-decoration:none;transition:color 0.2s}
-.nav-links a:hover{color:var(--cream)}
-.nav-links a.active{color:var(--gold)}
-.nav-right{display:flex;align-items:center;gap:1.5rem}
-.nav-phone{font-size:0.78rem;letter-spacing:0.06em;color:var(--gold);text-decoration:none}
-.nav-book{font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;background:var(--red);color:var(--cream);padding:0.5rem 1.4rem;text-decoration:none;transition:background 0.2s;cursor:pointer;border:none}
-.nav-book:hover{background:var(--red-lt)}
-.burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:28px;height:28px;background:none;border:none;cursor:pointer;padding:0}
-.burger span{display:block;width:100%;height:1px;background:var(--cream);transition:all 0.25s}
-.burger.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
-.burger.open span:nth-child(2){opacity:0}
-.burger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
-.mobile-menu{display:none;position:fixed;top:64px;left:0;right:0;background:var(--black2);border-bottom:1px solid var(--border-red);z-index:199;flex-direction:column;padding:1rem 0}
-.mobile-menu.open{display:flex}
-.mobile-menu a{padding:1rem 1.5rem;font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--mid);text-decoration:none;border-bottom:0.5px solid var(--border-red)}
-.mobile-menu a:last-child{border-bottom:none}
-.mobile-menu a:hover{color:var(--gold)}
-
-/* BREADCRUMB */
-.breadcrumb{padding:6rem 3rem 1.5rem;font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--mid)}
-.breadcrumb a{color:var(--mid);text-decoration:none}
-.breadcrumb a:hover{color:var(--gold)}
-.breadcrumb span{color:var(--gold)}
-
-/* PAGE HEADER */
-.page-header{padding:0 3rem 3rem;border-bottom:1px solid var(--border-red)}
-.eyebrow{font-size:0.62rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--red-lt);margin-bottom:1rem}
-.page-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,4.2rem);font-weight:300;color:var(--cream);line-height:1.1;margin-bottom:1.2rem}
-.page-title em{font-style:italic;color:var(--gold)}
-.page-intro{font-size:0.9rem;color:var(--mid);line-height:1.95;max-width:640px}
-
-/* AIRPORT TABS */
-.airport-nav{display:flex;gap:0;border-top:1px solid var(--border-red);border-bottom:1px solid var(--border-red);overflow-x:auto;background:var(--black2)}
-.airport-tab{flex:1;text-align:center;padding:1.2rem 1rem;font-size:0.65rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--mid);border:none;background:none;cursor:pointer;border-right:1px solid var(--border-red);transition:all 0.2s;white-space:nowrap}
-.airport-tab:last-child{border-right:none}
-.airport-tab:hover{color:var(--gold);background:rgba(158,28,28,0.04)}
-.airport-tab.active{color:var(--gold);background:rgba(158,28,28,0.08);border-bottom:2px solid var(--red)}
-
-/* PRICE PANELS */
-.price-panels{padding:4rem 3rem 6rem}
-.price-panel{display:none}
-.price-panel.active{display:block}
-.price-panel-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:300;color:var(--cream);margin-bottom:3rem}
-.price-panel-title em{font-style:italic;color:var(--gold)}
-
-/* PRICE TIERS */
-.price-tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--border-red);border:1px solid var(--border-red);margin-bottom:3rem}
-.price-tier{background:var(--black2);padding:2.5rem 2rem}
-.tier-label{font-size:0.6rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;padding-bottom:0.8rem;border-bottom:1px solid var(--border-red)}
-.tier-row{display:flex;justify-content:space-between;align-items:baseline;padding:0.7rem 0;border-bottom:0.5px solid var(--border-red);font-size:0.85rem}
-.tier-row:last-child{border-bottom:none}
-.tier-pax{color:var(--mid)}
-.tier-price{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--cream)}
-.tier-note{font-size:0.75rem;color:var(--gold);margin-top:1.2rem;padding-top:1rem;border-top:0.5px solid var(--border-red);line-height:1.6}
-
-/* IMPORTANT INFO */
-.info-box{border:1px solid var(--border-red);padding:2rem 2.5rem;background:rgba(158,28,28,0.04)}
-.info-box-title{font-size:0.62rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--red-lt);margin-bottom:1rem}
-.info-box p{font-size:0.85rem;color:var(--mid);line-height:1.9}
-.info-box strong{color:var(--cream);font-weight:400}
-
-/* BOOK CTA */
-.book-s{padding:5rem 3rem;border-top:1px solid var(--border-red);text-align:center;position:relative;overflow:hidden;background:var(--black2)}
-.book-bg-script{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Dancing Script',cursive;font-weight:600;font-size:14vw;color:rgba(158,28,28,0.05);pointer-events:none;white-space:nowrap;line-height:1}
-.h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:300;color:var(--cream);line-height:1.2;margin-bottom:1rem}
-.h2 em{font-style:italic;color:var(--gold)}
-.book-sub{font-size:0.88rem;color:var(--mid);margin-bottom:2.5rem}
-.book-actions{display:flex;gap:1.2rem;justify-content:center;align-items:center;flex-wrap:wrap;position:relative;z-index:2}
-.book-or{font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--mid)}
-.book-wa{font-size:0.8rem;color:var(--gold);text-decoration:none;letter-spacing:0.06em}
-.book-wa:hover{color:var(--gold-lt)}
-.btn-red{font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;background:var(--red);color:var(--cream);padding:0.9rem 2.5rem;text-decoration:none;display:inline-block;transition:background 0.2s;cursor:pointer;border:none}
-.btn-red:hover{background:var(--red-lt)}
-.btn-outline-gold{font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;border:0.5px solid var(--gold);color:var(--gold);padding:0.9rem 2.5rem;text-decoration:none;display:inline-block;transition:all 0.2s}
-.btn-outline-gold:hover{background:rgba(200,164,90,0.07)}
-
-/* FOOTER */
-footer{padding:3rem;border-top:1px solid var(--border-red);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:2rem}
-.footer-logo-img{height:36px;width:auto;display:block}
-.footer-links{display:flex;gap:2rem;justify-content:center;list-style:none}
-.footer-links a{font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--mid);text-decoration:none}
-.footer-links a:hover{color:var(--gold)}
-.footer-right{text-align:right}
-.footer-copy{font-size:0.62rem;letter-spacing:0.06em;color:rgba(122,111,111,0.5)}
-.footer-copy a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(122,111,111,0.3)}
-.footer-copy a:hover{color:var(--gold,inherit)}
-.footer-social{display:flex;gap:1.2rem;justify-content:flex-end;margin-top:0.5rem}
-.footer-social a{font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(122,111,111,0.5);text-decoration:none}
-.footer-social a:hover{color:var(--red-lt)}
-
-/* RESPONSIVE */
-@media(max-width:900px){
-  nav.main-nav{padding:0 1.5rem}
-  .nav-links{display:none}
-  .nav-phone{display:none}
-  .burger{display:flex}
-  .breadcrumb,.page-header,.price-panels,.book-s{padding-left:1.5rem;padding-right:1.5rem}
-  .price-tiers{grid-template-columns:1fr}
-  .airport-tab{font-size:0.6rem;padding:1rem 0.6rem}
-  footer{grid-template-columns:1fr;text-align:center}
-  .footer-right{text-align:center}
-  .footer-social{justify-content:center}
-}
-</style>
+<link rel="icon" type="image/png" href="/assets/icons/favicon.png"><link rel="apple-touch-icon" href="/assets/icons/favicon.png">
+<link rel="preload" href="/assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=20261219b">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "@id": "https://kennedyexecutivetravel.co.uk/#business", "name": "Kennedy Executive Travel", "description": "Chauffeur travel across Glasgow, Edinburgh and Central Scotland: VIP, executive and group vehicles for airport transfers, weddings, events and tours.", "url": "https://kennedyexecutivetravel.co.uk/", "telephone": "+44 7961 834904", "email": "kennedyexecutivetravel@gmail.com", "image": "https://kennedyexecutivetravel.co.uk/assets/images/og-image.jpg", "logo": "https://kennedyexecutivetravel.co.uk/assets/images/logo.png", "priceRange": "££", "areaServed": ["Glasgow", "Edinburgh", "Central Scotland", "Fife", "The Lothians"], "address": {"@type": "PostalAddress", "addressRegion": "Central Scotland", "addressCountry": "GB"}, "aggregateRating": {"@type": "AggregateRating", "ratingValue": "5.0", "reviewCount": "100", "bestRating": "5"}, "sameAs": ["https://www.facebook.com/kennedykabs", "https://www.instagram.com/kennedy_executive_travel", "https://www.tiktok.com/@kennedy.executive", "https://x.com/kennedy_travel"]}</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap"><a class="brand" href="/" aria-label="Kennedy Executive Travel, home"><img src="/assets/images/logo.png" width="400" height="160" alt="Kennedy Executive Travel"></a><nav class="nav" aria-label="Main"><a href="/fleet/">Fleet</a><a href="/services/">Occasions</a><a href="/airport-prices/" aria-current="page">Airport prices</a><a href="/reviews/">Reviews</a><a href="/contact/">Contact</a></nav><a class="tel" href="tel:+447961834904">07961 834 904</a><a class="btn gold sm" href="/quote/" data-reserve>Reserve</a><button class="menu-btn" type="button" data-menu aria-expanded="false" aria-controls="drawer" aria-label="Menu"><span></span><span></span></button></div></header><div class="drawer" id="drawer"><a class="big" href="/">Home</a><a class="big" href="/fleet/">Fleet</a><a class="big" href="/services/">Occasions</a><a class="big" href="/airport-prices/">Airport prices</a><a class="big" href="/reviews/">Reviews</a><a class="big" href="/contact/">Contact</a><div class="btns"><a class="btn gold" href="/quote/" data-reserve>Reserve a journey</a><a class="btn" href="tel:+447961834904">Call 07961 834 904</a></div></div>
+<main id="main">
 
-<!-- NAV -->
-<nav class="main-nav">
-  <a href="/" class="nav-logo-link">
-    <img src="/assets/images/logo.png" alt="Kennedy Executive Travel" class="nav-logo-img">
-  </a>
-  <ul class="nav-links">
-    <li><a href="/fleet/">Fleet</a></li>
-    <li><a href="/services/">Services</a></li>
-    <li><a href="/reviews/">Reviews</a></li>
-    <li><a href="/contact/">Contact</a></li>
-  </ul>
-  <div class="nav-right">
-    <a href="tel:07961834904" class="nav-phone">07961 834 904</a>
-    <button class="nav-book" onclick="openModal()">Reserve now</button>
-    <button class="burger" id="burgerBtn" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+<section class="phero short"><div class="still"><picture><source type="image/avif" srcset="/assets/img/airport-640.avif 640w, /assets/img/airport-1200.avif 1200w, /assets/img/airport-1400.avif 1400w" sizes="100vw"><source type="image/webp" srcset="/assets/img/airport-640.webp 640w, /assets/img/airport-1200.webp 1200w, /assets/img/airport-1400.webp 1400w" sizes="100vw"><img src="/assets/images/airport.jpg" width="1400" height="940" alt="The fleet beside a private jet at the airport" fetchpriority="high" decoding="async"></picture></div><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/services/">Occasions</a><span>/</span><span>Airport prices</span></nav>
+<p class="eyebrow">Airport transfers</p><h1>Airport prices <em>2026.</em></h1><p class="lead">Fixed prices for airport transfers across Central Scotland, standard and VIP. Choose your airport.</p></div></section>
+<section class="section tight"><div class="wrap"><div class="tabs" role="tablist" aria-label="Airport" hidden><button type="button" role="tab" data-apt="glasgow" aria-selected="false">Glasgow</button><button type="button" role="tab" data-apt="edinburgh" aria-selected="false">Edinburgh / Prestwick</button><button type="button" role="tab" data-apt="manchester" aria-selected="false">Manchester</button><button type="button" role="tab" data-apt="liverpool" aria-selected="false">Liverpool</button></div><div class="apt" id="glasgow"><h2 style="font-size:clamp(2rem,4vw,3.4rem);margin-bottom:30px">Glasgow <em>Airport.</em></h2><div class="fares"><div><h3>Standard vehicles</h3><div class="fare"><span>1 to 4 passengers</span><b>£49</b></div><div class="fare"><span>5 to 8 passengers</span><b>£69</b></div></div><div><h3>VIP executive cars</h3><div class="fare"><span>1 to 4 passengers</span><b>£149</b></div><div class="fare"><span>5 to 8 passengers</span><b>£199</b></div></div></div><p class="mute" style="margin-top:18px">Drinks package available, with or without table: £49.</p></div><div class="apt" id="edinburgh"><h2 style="font-size:clamp(2rem,4vw,3.4rem);margin-bottom:30px">Edinburgh / Prestwick <em>Airport.</em></h2><div class="fares"><div><h3>Standard vehicles</h3><div class="fare"><span>1 to 4 passengers</span><b>£79</b></div><div class="fare"><span>5 to 8 passengers</span><b>£89</b></div></div><div><h3>VIP executive cars</h3><div class="fare"><span>1 to 4 passengers</span><b>£199</b></div><div class="fare"><span>5 to 8 passengers</span><b>£199</b></div></div></div><p class="mute" style="margin-top:18px">Drinks package available, with or without table: £49.</p></div><div class="apt" id="manchester"><h2 style="font-size:clamp(2rem,4vw,3.4rem);margin-bottom:30px">Manchester <em>Airport.</em></h2><div class="fares"><div><h3>Standard vehicles</h3><div class="fare"><span>1 to 4 passengers</span><b>£299</b></div><div class="fare"><span>5 to 8 passengers</span><b>£449</b></div></div><div><h3>VIP executive cars</h3><div class="fare"><span>1 to 4 passengers</span><b>£599</b></div><div class="fare"><span>5 to 8 passengers</span><b>£699</b></div></div></div><p class="mute" style="margin-top:18px">Drinks package available, with or without table: £49.</p></div><div class="apt" id="liverpool"><h2 style="font-size:clamp(2rem,4vw,3.4rem);margin-bottom:30px">Liverpool <em>Airport.</em></h2><div class="fares"><div><h3>Standard vehicles</h3><div class="fare"><span>1 to 4 passengers</span><b>£299</b></div><div class="fare"><span>5 to 8 passengers</span><b>£449</b></div></div><div><h3>VIP executive cars</h3><div class="fare"><span>1 to 4 passengers</span><b>£599</b></div><div class="fare"><span>5 to 8 passengers</span><b>£699</b></div></div></div><p class="mute" style="margin-top:18px">Drinks package available, with or without table: £49.</p></div>
+<div class="note" style="margin-top:50px"><p style="margin:0">Prices depend on your pick-up location, time and mileage. A <b>£20 unsociable hours charge</b> applies to pick-ups between 23:00 and 06:00. Extra drop-offs not booked in advance are <b>£5 per person</b>.</p></div></div></section>
+<section class="section cta"><div class="still"><picture><source type="image/avif" srcset="/assets/img/airport-640.avif 640w, /assets/img/airport-1200.avif 1200w, /assets/img/airport-1400.avif 1400w" sizes="100vw"><source type="image/webp" srcset="/assets/img/airport-640.webp 640w, /assets/img/airport-1200.webp 1200w, /assets/img/airport-1400.webp 1400w" sizes="100vw"><img src="/assets/images/airport.jpg" width="1400" height="940" alt="" loading="lazy" decoding="async"></picture></div><div class="wrap rv"><p class="eyebrow center">Make a booking</p><h2>Reserve your <em>airport transfer.</em></h2><p class="lead">Send your flight details. We&#x27;ll confirm your price and availability personally.</p><div class="btns"><a class="btn gold" href="/quote/" data-reserve data-occasion="Airport Transfer">Reserve a journey <span class="arr">→</span></a><a class="btn" href="tel:+447961834904">Call 07961 834 904</a><a class="btn" href="https://wa.me/447961834904">WhatsApp</a></div></div></section>
+</main>
+<footer class="foot"><div class="wrap"><div class="cols"><div class="logo"><img src="/assets/images/logo.png" width="400" height="160" alt="Kennedy Executive Travel" loading="lazy"><p class="mute" style="font-size:14px;max-width:30ch">Chauffeur travel across Glasgow, Edinburgh and Central Scotland.</p></div><div><h4>Fleet</h4><ul><li><a href="/rolls-royce/">Rolls-Royce Ghost</a></li><li><a href="/bentley-flying-spur/">Bentley Flying Spur</a></li><li><a href="/mercedes-g63/">Mercedes G-Wagon</a></li><li><a href="/mercedes-maybach/">Mercedes Maybach</a></li><li><a href="/audi-sq7/">Audi SQ7</a></li><li><a href="/executive/">Executive range</a></li><li><a href="/group/">Mini buses</a></li></ul></div><div><h4>Visit</h4><ul><li><a href="/services/">Occasions</a></li><li><a href="/airport-prices/">Airport prices</a></li><li><a href="/santa/">Santa VIP visit</a></li><li><a href="/reviews/">Reviews</a></li><li><a href="/quote/">Get a quote</a></li><li><a href="/privacy/">Privacy</a></li></ul></div><div><h4>Talk to us</h4><ul><li><a href="tel:+447961834904">07961 834 904</a></li><li><a href="https://wa.me/447961834904">WhatsApp</a></li><li><a href="mailto:kennedyexecutivetravel@gmail.com">kennedyexecutivetravel@gmail.com</a></li></ul><h4 style="margin-top:30px">Follow</h4><ul><li><a href="https://www.facebook.com/kennedykabs" rel="noopener" target="_blank">Facebook</a></li><li><a href="https://www.instagram.com/kennedy_executive_travel" rel="noopener" target="_blank">Instagram</a></li><li><a href="https://www.tiktok.com/@kennedy.executive" rel="noopener" target="_blank">TikTok</a></li><li><a href="https://x.com/kennedy_travel" rel="noopener" target="_blank">X</a></li></ul></div></div><div class="base"><span>© 2026 Kennedy Executive Travel · Central Scotland</span><span>Site by <a href="https://getpresented.co.uk" rel="noopener">getPresented.</a></span></div></div></footer><a class="wa-float" href="https://wa.me/447961834904" aria-label="Message us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
+<dialog class="sheet" id="reserve" aria-labelledby="reserve-h"><div class="in"><button class="x" type="button" data-close aria-label="Close">✕</button><p class="eyebrow">Reserve</p><h2 id="reserve-h">Your <em>journey</em>.</h2><p class="mute">A few details and we'll confirm availability and a price, personally.</p>
+<form class="form" action="https://formsubmit.co/kennedyexecutivetravel@gmail.com" method="POST" novalidate data-channel="Website reserve modal">
+  <input type="hidden" name="_subject" value="New reservation request — Kennedy Executive Travel"><input type="hidden" name="_captcha" value="false">
+  <div class="row"><div class="field"><label for="f-name">Your name</label><input id="f-name" type="text" name="name" required autocomplete="name" placeholder="Full name"></div>
+  <div class="field"><label for="f-phone">Phone number</label><input id="f-phone" type="tel" name="phone" required autocomplete="tel" placeholder="07700 000000"></div></div>
+  <label class="check"><input type="checkbox" checked data-wa-same><span><strong>WhatsApp is the same as my phone number</strong></span></label>
+  <div class="field" data-part="wa"><label for="f-wa">WhatsApp number</label><input id="f-wa" type="tel" name="whatsapp" placeholder="07700 000000"></div>
+  <div class="field"><label for="f-email">Email address</label><input id="f-email" type="email" name="email" autocomplete="email" placeholder="you@example.com"></div>
+  <div class="field"><label for="f-type">Journey type</label><select id="f-type" name="journey_type"><option value="" selected>Select journey type</option><option value="Airport Transfer">Airport Transfer</option><option value="Wedding">Wedding</option><option value="Prom">Prom</option><option value="Birthday">Birthday</option><option value="Hen / Stag">Hen / Stag</option><option value="Concert / Event">Concert / Event</option><option value="Corporate Travel">Corporate Travel</option><option value="Golf Day">Golf Day</option><option value="Private Tour">Private Tour</option><option value="Santa Visit">Santa VIP Visit</option><option value="Other">Other</option></select></div>
+  <div data-part="core" class="form" style="margin:0">
+    <div class="row"><div class="field"><label for="f-veh">Vehicle preference</label><select id="f-veh" name="vehicle"><option value="" selected>Not sure / any vehicle</option><option value="Rolls-Royce Ghost">Rolls-Royce Ghost (VIP)</option><option value="Bentley Flying Spur">Bentley Flying Spur (VIP)</option><option value="Mercedes G-Wagon">Mercedes G-Wagon (VIP)</option><option value="Mercedes Maybach">Mercedes Maybach (VIP)</option><option value="Audi SQ7">Audi SQ7 (VIP)</option><option value="Mercedes V-Class">Mercedes V-Class (Executive)</option><option value="Mercedes C-Class">Mercedes C-Class (Executive)</option><option value="Porsche Cayenne S">Porsche Cayenne S (Executive)</option><option value="Standard Taxi">Standard taxi, 1 to 4 passengers</option><option value="People Carrier 5-8">People carrier, 5 to 8 passengers</option><option value="People Carrier XXL">People carrier XXL, 5 to 8 with extra luggage</option><option value="Mini Bus 9-11 Seater">Mini bus, 9 to 11 passengers</option><option value="Mini Bus 12-14 Seater">Mini bus, 12 to 14 passengers</option><option value="Mini Bus 15-16 Seater">Mini bus, 15 to 16 passengers</option><option value="Wheelchair Accessible Minibus">Wheelchair accessible minibus, 8 passengers</option></select></div>
+    <div class="field"><label for="f-pax">Passengers</label><select id="f-pax" name="passengers" required><option value="" selected>Select</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9–11">9–11</option><option value="12–14">12–14</option><option value="15–16">15–16</option></select></div></div>
+    <div class="row"><div class="field"><label for="f-date">Date</label><input id="f-date" type="date" name="date" required></div>
+    <div class="field"><label for="f-time">Time</label><input id="f-time" type="time" name="time" required></div></div>
+    <div class="checks">
+      <label class="check"><input type="checkbox" name="car_seat" value="yes"><span><strong>Child car seat required</strong><span>Tell us the child's age in the notes and we'll arrange the right seat.</span></span></label>
+      <label class="check"><input type="checkbox" name="trailer" value="yes"><span><strong>Trailer required, £49</strong><span>Extra luggage space, charged at a flat £49.</span></span></label>
+      <label class="check"><input type="checkbox" name="wheelchair_access" value="yes"><span><strong>Wheelchair access required</strong><span>Our accessible minibus has a rear loading lift.</span></span></label>
+    </div>
+    <div data-part="route" class="form" style="margin:0">
+      <div class="field"><label for="f-pu">Pick-up location</label><input id="f-pu" type="text" name="pickup" required data-req data-addr placeholder="First line and postcode, e.g. 14 Bath Street, G2 4JZ"></div>
+      <div id="pu-extra" class="form" style="margin:0"></div>
+      <button type="button" class="add" data-into="pu-extra" data-name="pickup_extra[]" data-label="Additional pick-up">+ Add another pick-up</button>
+      <div class="field"><label for="f-do">Drop-off location</label><input id="f-do" type="text" name="dropoff" required data-req data-addr placeholder="First line and postcode, e.g. 1 Princes Street, EH2 2QP"></div>
+      <div id="do-extra" class="form" style="margin:0"></div>
+      <button type="button" class="add" data-into="do-extra" data-name="dropoff_extra[]" data-label="Additional drop-off">+ Add another drop-off</button>
+    </div>
+    <div class="field" data-part="flight"><label for="f-fl">Outbound flight number</label><input id="f-fl" type="text" name="outbound_flight" placeholder="e.g. EZY123"></div>
+    <div data-part="wedding" class="row"><div class="field"><label for="f-ven">Wedding venue</label><input id="f-ven" type="text" name="wedding_venue" placeholder="Venue name and place"></div>
+      <div class="field"><label for="f-wv">Vehicles needed</label><select id="f-wv" name="wedding_vehicles"><option value="" selected>Select</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4+">4+</option></select></div></div>
+    <div data-part="santa" class="form" style="margin:0"><div class="row"><div class="field"><label for="f-nc">Number of children</label><select id="f-nc" name="num_children"><option value="" selected>Select</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div>
+      <div class="field"><label for="f-ca">Children's ages</label><input id="f-ca" type="text" name="children_ages" placeholder="e.g. 3, 5, 7"></div></div>
+      <div class="field"><label for="f-gr">Include the Grinch chase?</label><select id="f-gr" name="grinch"><option value="">Not sure yet</option><option value="yes">Yes please</option><option value="no">No thank you</option></select></div></div>
+    <div data-part="return" class="form" style="margin:0">
+      <div class="field"><label for="f-ret">Return journey?</label><select id="f-ret" name="return_journey"><option value="">No return needed</option><option value="yes_same">Yes, back to the pick-up address</option><option value="yes_alt">Yes, to a different address</option></select></div>
+      <div data-part="retwhen" class="row"><div class="field"><label for="f-rd">Return date</label><input id="f-rd" type="date" name="return_date"></div><div class="field"><label for="f-rt">Return time</label><input id="f-rt" type="time" name="return_time"></div></div>
+      <div class="field" data-part="retaddr"><label for="f-ra">Return pick-up address</label><input id="f-ra" type="text" name="return_pickup" data-addr placeholder="First line and postcode"></div>
+      <div data-part="retflight" class="row"><div class="field"><label for="f-rf">Return flight number</label><input id="f-rf" type="text" name="return_flight" placeholder="e.g. EZY456"></div>
+        <div class="field"><label for="f-rap">Return airport (if different)</label><input id="f-rap" type="text" name="return_airport" placeholder="Leave blank if the same"></div></div>
+    </div>
+    <div class="field"><label for="f-msg">Anything else we should know?</label><textarea id="f-msg" name="message" placeholder="Special requests, accessibility needs, luggage..."></textarea></div>
   </div>
-</nav>
-<div class="mobile-menu" id="mobileMenu">
-  <a href="/fleet/">Fleet</a>
-  <a href="/services/">Services</a>
-  <a href="/reviews/">Reviews</a>
-  <a href="/contact/">Contact</a>
-</div>
-
-<!-- BREADCRUMB -->
-<p class="breadcrumb"><a href="/">Home</a> / <a href="/services/">Services</a> / <span>Airport Transfer Prices</span></p>
-
-<!-- PAGE HEADER -->
-<div class="page-header">
-  <p class="eyebrow">Airport Transfers</p>
-  <h1 class="page-title">Airport transfer <em>prices 2026.</em></h1>
-  <p class="page-intro">Fixed prices for airport transfers across Central Scotland. Select your airport below to see standard and VIP executive rates. All prices depend on pick-up location and time — a £20 unsociable hours charge applies between 23:00 and 06:00.</p>
-</div>
-
-<!-- AIRPORT TAB NAV -->
-<div class="airport-nav">
-  <button class="airport-tab active" onclick="showAirport('glasgow')">Glasgow</button>
-  <button class="airport-tab" onclick="showAirport('edinburgh')">Edinburgh / Prestwick</button>
-  <button class="airport-tab" onclick="showAirport('manchester')">Manchester</button>
-  <button class="airport-tab" onclick="showAirport('liverpool')">Liverpool</button>
-</div>
-
-<!-- PRICE PANELS -->
-<div class="price-panels">
-
-  <!-- GLASGOW -->
-  <div class="price-panel active" id="panel-glasgow">
-    <h2 class="price-panel-title">Glasgow <em>Airport.</em></h2>
-    <div class="price-tiers">
-      <div class="price-tier">
-        <p class="tier-label">Standard Vehicles</p>
-        <div class="tier-row"><span class="tier-pax">1–4 Passengers</span><span class="tier-price">£49</span></div>
-        <div class="tier-row"><span class="tier-pax">5–8 Passengers</span><span class="tier-price">£69</span></div>
-      </div>
-      <div class="price-tier">
-        <p class="tier-label">VIP Executive Cars</p>
-        <div class="tier-row"><span class="tier-pax">1–4 Passengers</span><span class="tier-price">£149</span></div>
-        <div class="tier-row"><span class="tier-pax">5–8 Passengers</span><span class="tier-price">£199</span></div>
-        <p class="tier-note">+ Drinks package available (with/without table) — £49</p>
-      </div>
-      <!--@opt:ap-glasgow-->
-    </div>
-    <div class="info-box">
-      <p class="info-box-title">Important information</p>
-      <p>Prices depend on your <strong>pick-up location, time and mileage.</strong> A <strong>£20 unsociable hours charge</strong> applies for pick-ups between 23:00–06:00. Additional drop-offs not booked in advance are charged at <strong>£5 per person.</strong></p>
-    </div>
-  </div>
-
-  <!-- EDINBURGH / PRESTWICK -->
-  <div class="price-panel" id="panel-edinburgh">
-    <h2 class="price-panel-title">Edinburgh / Prestwick <em>Airport.</em></h2>
-    <div class="price-tiers">
-      <div class="price-tier">
-        <p class="tier-label">Standard Vehicles</p>
-        <div class="tier-row"><span class="tier-pax">1–4 Passengers</span><span class="tier-price">£79</span></div>
-        <div class="tier-row"><span class="tier-pax">5–8 Passengers</span><span class="tier-price">£89</span></div>
-      </div>
-      <div class="price-tier">
-        <p class="tier-label">VIP Executive Cars</p>
-        <div class="tier-row"><span class="tier-pax">1–4 Passengers</span><span class="tier-price">£199</span></div>
-        <div class="tier-row"><span class="tier-pax">5–8 Passengers</span><span class="tier-price">£199</span></div>
-        <p class="tier-note">+ Drinks package available (with/without table) — £49</p>
-      </div>
-      <!--@opt:ap-edinburgh-->
-    </div>
-    <div class="info-box">
-      <p class="info-box-title">Important information</p>
-      <p>Prices depend on your <strong>pick-up location, time and mileage.</strong> A <strong>£20 unsociable hours charge</strong> applies for pick-ups between 23:00–06:00. Additional drop-offs not booked in advance are charged at <strong>£5 per person.</strong></p>
-    </div>
-  </div>
-
-  <!-- MANCHESTER -->
-  <div class="price-panel" id="panel-manchester">
-    <h2 class="price-panel-title">Manchester <em>Airport.</em></h2>
-    <div class="price-tiers">
-      <div class="price-tier">
-        <p class="tier-label">Standard Vehicles</p>
-        <div class="tier-row"><span class="tier-pax">1–4 Passengers</span><span class="tier-price">£299</span></div>
-        <div class="tier-row"><span class="tier-pax">5–8 Passengers</span><span class="tier-price">£449</span></div>
-      </div>
-      <div class="price-tier">
-        <p class="tier-label">VIP Executive Cars</p>
-        <div class="tier-row"><span class="tier-pax">1–4 Passengers</span><span class="tier-price">£599</span></div>
-        <div class="tier-row"><span class="tier-pax">5–8 Passengers</span><span class="tier-price">£699</span></div>
-        <p class="tier-note">+ Drinks package available (with/without table) — £49</p>
-      </div>
-      <!--@opt:ap-manchester-->
-    </div>
-    <div class="info-box">
-      <p class="info-box-title">Important information</p>
-      <p>Prices depend on your <strong>pick-up location, time and mileage.</strong> A <strong>£20 unsociable hours charge</strong> applies for pick-ups between 23:00–06:00. Additional drop-offs not booked in advance are charged at <strong>£5 per person.</strong></p>
-    </div>
-  </div>
-
-  <!-- LIVERPOOL -->
-  <div class="price-panel" id="panel-liverpool">
-    <h2 class="price-panel-title">Liverpool <em>Airport.</em></h2>
-    <div class="price-tiers">
-      <div class="price-tier">
-        <p class="tier-label">Standard Vehicles</p>
-        <div class="tier-row"><span class="tier-pax">1–4 Passengers</span><span class="tier-price">£299</span></div>
-        <div class="tier-row"><span class="tier-pax">5–8 Passengers</span><span class="tier-price">£449</span></div>
-      </div>
-      <div class="price-tier">
-        <p class="tier-label">VIP Executive Cars</p>
-        <div class="tier-row"><span class="tier-pax">1–4 Passengers</span><span class="tier-price">£599</span></div>
-        <div class="tier-row"><span class="tier-pax">5–8 Passengers</span><span class="tier-price">£699</span></div>
-        <p class="tier-note">+ Drinks package available (with/without table) — £49</p>
-      </div>
-      <!--@opt:ap-liverpool-->
-    </div>
-    <div class="info-box">
-      <p class="info-box-title">Important information</p>
-      <p>Prices depend on your <strong>pick-up location, time and mileage.</strong> A <strong>£20 unsociable hours charge</strong> applies for pick-ups between 23:00–06:00. Additional drop-offs not booked in advance are charged at <strong>£5 per person.</strong></p>
-    </div>
-  </div>
-
-</div>
-
-<!-- BOOK CTA -->
-<section class="book-s">
-  <div class="book-bg-script">Book now</div>
-  <p class="eyebrow">Ready to travel?</p>
-  <h2 class="h2">Reserve your <em>airport transfer.</em></h2>
-  <p class="book-sub">Call us, send a message, or fill in a quick enquiry — we'll confirm your price and availability personally.</p>
-  <div class="book-actions">
-    <a href="/contact/" class="btn-red">Reserve a journey</a>
-    <span class="book-or">or</span>
-    <a href="tel:07961834904" class="btn-outline-gold">Call 07961 834 904</a>
-    <span class="book-or">or</span>
-    <a href="https://wa.me/447961834904" class="book-wa">WhatsApp us →</a>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <img src="/assets/images/logo.png" alt="Kennedy Executive Travel" class="footer-logo-img">
-  <ul class="footer-links">
-    <li><a href="/fleet/">Fleet</a></li>
-    <li><a href="/services/">Services</a></li>
-    <li><a href="/reviews/">Reviews</a></li>
-    <li><a href="/contact/">Contact</a></li>
-    <li><a href="/privacy/">Privacy</a></li>
-  </ul>
-  <div class="footer-right">
-    <p class="footer-copy">© 2026 Kennedy Executive Travel · Central Scotland · Site by <a href="https://getpresented.co.uk">getPresented.</a></p>
-    <div class="footer-social">
-      <a href="https://www.facebook.com/kennedykabs">Facebook</a>
-      <a href="https://www.instagram.com/kennedy_executive_travel">Instagram</a>
-      <a href="https://www.tiktok.com/@kennedy.executive">TikTok</a>
-      <a href="https://x.com/kennedy_travel">X</a>
-    </div>
-  </div>
-</footer>
-
-<script>
-function toggleMenu() {
-  document.getElementById('burgerBtn').classList.toggle('open');
-  document.getElementById('mobileMenu').classList.toggle('open');
-}
-
-function openModal() {
-  window.location.href = 'contact.html';
-}
-
-function showAirport(id) {
-  // Hide all panels, deactivate all tabs
-  document.querySelectorAll('.price-panel').forEach(function(p){ p.classList.remove('active'); });
-  document.querySelectorAll('.airport-tab').forEach(function(t){ t.classList.remove('active'); });
-  // Show selected panel and activate tab
-  document.getElementById('panel-' + id).classList.add('active');
-  event.currentTarget.classList.add('active');
-}
-</script>
+  <button type="submit" class="btn gold" data-label="Send request">Send request</button>
+  <div class="msg" data-msg="val" role="alert"></div>
+  <div class="msg" data-msg="err" role="alert">Sorry, that didn't send. Please try again, or call <a href="tel:+447961834904">07961 834 904</a> or <a href="https://wa.me/447961834904">WhatsApp us</a>.</div>
+  <p class="fine">We reply personally, usually within a few hours.</p>
+</form>
+<div class="thanks" role="status"><div class="tick">✓</div><h3>Request received</h3><p class="mute">Thank you. We'll come back to you personally with availability and a price, usually within a few hours.</p><p class="mute" data-preview hidden>This is the preview site, so nothing was sent.</p><button type="button" class="btn sm" data-again>Send another</button></div>
+</div></dialog>
+<script src="/assets/site.js?v=20261219b" defer></script>
 </body>
 </html>

@@ -8,7 +8,9 @@
     "directory": "./",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
-  }
+  },
+  // Pull request previews (Workers Builds). Required by Cloudflare even when empty; no domains or routes here.
+  "previews": {}
   // Custom domains are deliberately NOT set here. Adding them to this file makes
   // `wrangler deploy` attach the domain and move live traffic. Attach them at cutover
   // (dashboard: Workers & Pages > kennedyexecutivetravel-co-uk > Settings > Domains & Routes).

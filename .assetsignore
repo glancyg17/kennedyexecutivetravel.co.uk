@@ -18,3 +18,6 @@ CNAME
 
 # 16-seater visibility switch (dev tooling, not part of the website)
 tools
+
+# Site build scripts (tools/site) are covered by "tools" above.
+__pycache__
