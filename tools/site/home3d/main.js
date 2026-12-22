@@ -68,11 +68,14 @@ const items = prints.map((p, i) => {
   const tex = loader.load(p.img);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  const back = new THREE.Mesh(new THREE.BoxGeometry(W + 0.16, H + 0.16, 0.08), frameMat);
+  // each print owns its materials, so it can fade on its own (see spotlight)
+  const frameM = frameMat.clone(), goldM = goldMat.clone();
+  frameM.transparent = goldM.transparent = true;
+  const back = new THREE.Mesh(new THREE.BoxGeometry(W + 0.16, H + 0.16, 0.08), frameM);
   back.position.z = -0.04; g.add(back);
-  const pic = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, fog: false }));
+  const pic = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, fog: false, transparent: true }));
   pic.position.z = 0.002; g.add(pic);
-  const line = new THREE.Mesh(new THREE.BoxGeometry(W * 0.32, 0.012, 0.012), goldMat); // a thin gold rule under each print
+  const line = new THREE.Mesh(new THREE.BoxGeometry(W * 0.32, 0.012, 0.012), goldM); // a thin gold rule under each print
   line.position.set(0, -H / 2 - 0.26, 0); g.add(line);
   const side = i % 2 ? 1 : -1;
   g.position.set(side * 2.1, Y, -5 - i * GAP);
@@ -81,11 +84,28 @@ const items = prints.map((p, i) => {
   const sh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, opacity: 0.6, fog: false }));
   sh.rotation.set(-Math.PI / 2, 0, g.rotation.y); sh.scale.set(W * 0.9, 0.7, 1); sh.position.set(g.position.x, 0.004, g.position.z + 0.3);
   scene.add(sh);
-  return { g, W };
+  const mats = [pic.material, frameM, goldM].map(m => ({ m, base: m.color.clone() }));
+  return { g, W, sh, mats };
 });
 
 // a soft gold glow on the floor under each print (no beams or dust in front of the photos)
-items.forEach(({ g }) => { const pl = new THREE.PointLight(GOLD, 8, 6, 2); pl.position.set(g.position.x * 0.6, 0.4, g.position.z + 1.2); scene.add(pl); });
+items.forEach(it => { const { g } = it; const pl = new THREE.PointLight(GOLD, 8, 6, 2); pl.position.set(g.position.x * 0.6, 0.4, g.position.z + 1.2); scene.add(pl); it.pl = pl; });
+
+// One car holds the stage at a time. `focus` runs 0, 1, 2… as the camera settles on each print (-1 is the opening).
+// A print fades out completely as the camera leaves it, before the next car's words arrive;
+// the ones still to come wait in low light and brighten on approach.
+const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const WAITING = 0.3;
+function spotlight(focus) {
+  items.forEach(({ g, sh, pl, mats }, i) => {
+    const d = focus - i; // above 0: already passed
+    const alpha = 1 - smooth(0.08, 0.5, d), light = 1 - (1 - WAITING) * smooth(0.45, 0.9, -d);
+    g.visible = sh.visible = alpha > 0.002;
+    mats.forEach(({ m, base }) => { m.opacity = alpha; m.color.copy(base).multiplyScalar(light); });
+    sh.material.opacity = 0.6 * alpha;
+    pl.intensity = 8 * alpha * light;
+  });
+}
 
 // glossy black floor with soft, fading reflections
 const RES = Q === 'low' ? 0.25 : 0.33;
@@ -160,20 +180,23 @@ function measure() {
   anchors = sections.map(s => { const r = s.getBoundingClientRect(); return { y: r.top + scrollY + r.height / 2 - innerHeight / 2, key: s.dataset.shot, shot: SHOTS[s.dataset.shot] || SHOTS.hero }; });
 }
 const ease = t => t * t * (3 - 2 * t);
+const focusOf = key => key[0] === 'w' ? +key.slice(1) : key === 'end' ? items.length : -1;
 function target(y) {
-  if (!anchors.length) return [SHOTS.hero.p, SHOTS.hero.t, SHOTS.hero.f, SHOTS.hero.a];
-  if (y <= anchors[0].y) { const s = anchors[0].shot; return [s.p, s.t, s.f, s.a]; }
+  if (!anchors.length) return [SHOTS.hero.p, SHOTS.hero.t, -1];
+  const at = ({ shot, key }) => [shot.p, shot.t, focusOf(key)];
+  if (y <= anchors[0].y) return at(anchors[0]);
   for (let i = 0; i < anchors.length - 1; i++) {
     const a = anchors[i], b = anchors[i + 1];
     if (y <= b.y) {
-      const k = ease((y - a.y) / Math.max(1, b.y - a.y)), lerp = (u, v) => u.map((x, j) => x + (v[j] - x) * k);
-      return [lerp(a.shot.p, b.shot.p), lerp(a.shot.t, b.shot.t), a.shot.f + (b.shot.f - a.shot.f) * k, a.shot.a + (b.shot.a - a.shot.a) * k];
+      const k = ease((y - a.y) / Math.max(1, b.y - a.y)), mix = (u, v) => u + (v - u) * k, lerp = (u, v) => u.map((x, j) => mix(x, v[j]));
+      return [lerp(a.shot.p, b.shot.p), lerp(a.shot.t, b.shot.t), mix(focusOf(a.key), focusOf(b.key))];
     }
   }
-  const s = anchors[anchors.length - 1].shot; return [s.p, s.t, s.f, s.a];
+  return at(anchors[anchors.length - 1]);
 }
 shots();
 const camP = new THREE.Vector3(...SHOTS.hero.p), camT = new THREE.Vector3(...SHOTS.hero.t), tmpP = new THREE.Vector3(), tmpT = new THREE.Vector3();
+let focus = -1; // eased with the camera, so the fade always matches what is in view
 const mouse = new THREE.Vector2(), mouseS = new THREE.Vector2();
 addEventListener('pointermove', e => { mouse.set(e.clientX / innerWidth - 0.5, e.clientY / innerHeight - 0.5); }, { passive: true });
 
@@ -216,10 +239,11 @@ function frame() {
     if (raw > 0.024) slow++; else slow = Math.max(0, slow - 1);
     if (slow > 40 && DPR > 1) { DPR = Math.max(1, DPR * 0.8); slow = 0; resize(); }
   }
-  const [p, tg] = target(scrollY);
+  const [p, tg, fc] = target(scrollY);
   tmpP.set(...p);
   const k = reduce ? 1 : 1 - Math.exp(-dt * 2.6);
-  camP.lerp(tmpP, k); camT.lerp(tmpT.set(...tg), k);
+  camP.lerp(tmpP, k); camT.lerp(tmpT.set(...tg), k); focus += (fc - focus) * k;
+  spotlight(focus);
   mouseS.lerp(mouse, reduce ? 0 : 1 - Math.exp(-dt * 1.5));
   const breathe = reduce ? 0 : Math.sin(t * 0.35) * 0.04;
   camera.position.set(camP.x + mouseS.x * 0.3, camP.y - mouseS.y * 0.15 + breathe, camP.z);
@@ -232,7 +256,8 @@ frame();
 requestAnimationFrame(() => root.classList.add('gl-ready'));
 window.__stop = () => { running = false; };
 window.__renderAt = (y) => { // test hook: one settled frame at a scroll position
-  const [p, tg] = target(y);
+  const [p, tg, fc] = target(y);
+  spotlight(fc);
   camera.position.set(...p); camera.lookAt(...tg);
   floor.material.uniforms.uCam.value.copy(camera.position);
   composer.render();
